@@ -234,3 +234,12 @@ body.pub #out{min-height:300px}
 .logo{display:flex;align-items:center;gap:8px}.logo img{display:block}body.pub .logo{align-items:center}
 
 @media(max-width:640px){body.pub .logo small{display:none}}
+/* 폰 가로 흔들림 방지 (2026-11-30) */
+@media(max-width:800px){
+html{overflow-x:hidden;width:100%;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+body,body.pub{overflow-x:hidden;width:100%;max-width:100vw;position:relative}
+div[style*="overflow-x:auto"],.tbl{touch-action:pan-x pan-y;max-width:100%}
+.fab{transform:none!important;visibility:hidden;transition:opacity .4s}.fab.show{visibility:visible}
+.hero,.ph,.hhero,.band,.s{max-width:100vw}.hero,.ph,.hhero{overflow:hidden}
+img,video,svg{max-width:100%}
+}
