@@ -1,0 +1,69 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블로그 템플릿 10종 | 클릭메디</title>
+<meta name="description" content="병원 블로그 글 레이아웃 예시 10종. 의료광고 점검표 기준으로 작성하고 원장님 확인 후 게시합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="assets/config.js"></script>
+<style>
+:root{--ink:#0b0c0e;--teal:#1b7f79;--g1:#f7f8fa;--mu:#6b7280}
+.pg{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;letter-spacing:-.02em;color:var(--ink);background:#fff}
+.pg *{box-sizing:border-box}
+.pg .wrap{max-width:1216px;margin:0 auto;padding:0 24px}
+.pg .bhero{background:#0b0c0e;color:#fff;border-radius:0 0 44px 44px;padding:110px 0 100px;text-align:center}
+.pg .bhero small{display:block;color:#59c7bf;font-weight:800;letter-spacing:.16em;font-size:14px;margin-bottom:20px}
+.pg .bhero h1{font-size:64px;line-height:1.18;letter-spacing:-.045em;font-weight:800;margin:0}
+.pg .bhero p{max-width:720px;margin:26px auto 0;color:#aab1bd;font-size:19px;line-height:1.75}
+.pg .bhero ul{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px 0 0;padding:0}
+.pg .bhero li{border:1px solid #2b2f37;border-radius:999px;padding:8px 18px;font-size:15px;color:#d6dbe3;font-weight:600}
+.pg .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:90px 0 40px}
+.pg .tcard{background:var(--g1);border-radius:28px;padding:18px 18px 26px;cursor:pointer;border:0;text-align:left;font:inherit;color:inherit;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.pg .tcard.in{opacity:1;transform:none}
+.pg .tcard.in:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(11,12,14,.14)}
+.pg .tcard .im{border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#e5e7eb}
+.pg .tcard img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s}
+.pg .tcard:hover img{transform:scale(1.03)}
+.pg .tcard .no{display:inline-block;margin:22px 8px 0;color:var(--teal);font-weight:800;font-size:14px;letter-spacing:.1em}
+.pg .tcard h3{font-size:26px;letter-spacing:-.04em;font-weight:800;margin:6px 8px 8px;line-height:1.3}
+.pg .tcard p{margin:0 8px;color:var(--mu);font-size:16px;line-height:1.6}
+.pg .bcta{text-align:center;padding:70px 0 120px}
+.pg .bcta h2{font-size:42px;letter-spacing:-.045em;line-height:1.25;font-weight:800;margin:0 0 14px}
+.pg .bcta p{color:var(--mu);font-size:18px;margin:0 0 34px}
+.pg .bbtn{display:inline-flex;height:54px;align-items:center;padding:0 30px;border-radius:14px;font-weight:700;font-size:17px;background:var(--ink);color:#fff;border:1px solid var(--ink);text-decoration:none;margin:4px}
+.pg .bbtn.line{background:#fff;color:var(--ink);border-color:#d1d5db}
+#lb{position:fixed;inset:0;background:rgba(5,6,8,.9);z-index:300;display:none;align-items:center;justify-content:center;font-family:"Pretendard Variable",Pretendard,sans-serif}
+#lb.on{display:flex}
+#lb .box{max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:14px}
+#lb img{max-height:84vh;max-width:min(92vw,640px);border-radius:16px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lb .cap{color:#fff;font-weight:700;font-size:17px}#lb .cap span{color:#59c7bf;margin-right:10px}
+#lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:56px;height:56px;font-size:26px;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.25)}
+#lb .pv{left:24px;top:50%;transform:translateY(-50%)}#lb .nx{right:24px;top:50%;transform:translateY(-50%)}#lb .cl{right:24px;top:24px}
+@media(max-width:900px){.pg .tgrid{grid-template-columns:1fr;padding-top:56px}.pg .bhero{padding:70px 0 64px;border-radius:0 0 30px 30px}.pg .bhero h1{font-size:38px}.pg .bhero p{font-size:16px}.pg .bcta h2{font-size:30px}#lb .pv{left:8px}#lb .nx{right:8px}#lb button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.pg .tcard{transition:none;opacity:1;transform:none}}
+</style></head><body style="margin:0">
+<main class="pg">
+<section class="bhero"><div class="wrap">
+ <small>BLOG TEMPLATE</small>
+ <h1>병원 블로그 글,<br>이렇게 보입니다</h1>
+ <p>병원 블로그 글의 레이아웃 예시 10종입니다. 예시 속 병원 정보와 사진은 실제 진행 시 병원의 자료로 바뀝니다. 모든 글은 의료광고 점검표로 확인하고, 원장님이 확인한 뒤에만 게시합니다.</p>
+ <ul><li>치료 경험담 없음</li><li>전후 사진 없음</li><li>할인·이벤트 문구 없음</li><li>원장님 확인 후 게시</li></ul>
+</div></section>
+<section class="wrap"><div class="tgrid" id="grid"></div></section>
+<section class="wrap bcta"><h2>우리 병원 글은 어떤 모양이 좋을까요?</h2><p>진료과와 원하는 분위기를 알려 주시면 맞는 템플릿을 제안해 드립니다.</p><a class="bbtn" href="index.html#contact">상담 신청</a><a class="bbtn line" href="diagnose.html">무료 진단</a></section>
+</main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="블로그 템플릿 크게 보기"><button class="cl" aria-label="닫기">✕</button><button class="pv" aria-label="이전">←</button><div class="box"><img id="lbi" alt=""><div class="cap" id="lbc"></div></div><button class="nx" aria-label="다음">→</button></div>
+<script>
+const L=[["질환 정보형","원인·증상·진단을 차례로 설명하는 글"],["진료 과정 단계형","처음 방문부터 치료 계획까지 단계별로 안내하는 글"],["FAQ 질문답변형","진료 전에 자주 묻는 질문을 모아 답하는 글"],["원장 칼럼형","원장님의 진료 철학과 생각을 전하는 글"],["체크리스트형","생활 습관을 스스로 점검해 보는 글"],["카드뉴스 요약형","핵심만 네 장으로 정리해 보여 주는 글"],["비교표 정보형","치료 종류의 방식 차이를 표로 설명하는 글"],["계절 건강 상식형","계절별 생활 건강 정보를 전하는 글"],["진료안내·오시는 길형","진료시간·위치·주차를 한 번에 안내하는 글"],["의료진·장비 소개형","의료진과 장비 정보를 자료 기준으로 소개하는 글"]];
+const g=document.getElementById("grid");
+L.forEach((a,i)=>{const n=String(i+1).padStart(2,"0");const b=document.createElement("button");b.className="tcard";b.type="button";b.innerHTML=`<div class="im"><img src="assets/blog/bt${n}.jpg" alt="블로그 템플릿 ${n} ${a[0]}" loading="lazy"></div><span class="no">TEMPLATE ${n}</span><h3>${a[0]}</h3><p>${a[1]}</p>`;b.onclick=()=>openLb(i);g.appendChild(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;setTimeout(()=>c.classList.add("in"),(+c.dataset.d||0)*90);io.unobserve(c)}}),{threshold:.12});
+document.querySelectorAll(".tcard").forEach((c,i)=>{c.dataset.d=i%3;io.observe(c)});
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");let cur=0;
+function show(i){cur=(i+L.length)%L.length;const n=String(cur+1).padStart(2,"0");lbi.src=`assets/blog/bt${n}.jpg`;lbi.alt=L[cur][0];lbc.innerHTML=`<span>TEMPLATE ${n}</span>${L[cur][0]}`}
+function openLb(i){show(i);lb.classList.add("on");document.body.style.overflow="hidden"}
+function closeLb(){lb.classList.remove("on");document.body.style.overflow=""}
+lb.querySelector(".cl").onclick=closeLb;lb.querySelector(".pv").onclick=()=>show(cur-1);lb.querySelector(".nx").onclick=()=>show(cur+1);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+</script>
+<script>HB.chrome("pub","blog-templates.html",{nomotion:true})</script>
+</body></html>

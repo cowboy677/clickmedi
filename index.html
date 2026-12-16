@@ -1,130 +1,284 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>병원 광고·홍보 대행 | 클릭메디</title>
-<meta name="description" content="병원 광고·홍보 대행 클릭메디. 우리 병원의 검색 순위를 무료로 진단하고, 필요한 마케팅만 골라 가격을 직접 확인하세요.">
-<link rel="stylesheet" href="assets/style.css"><script src="assets/config.js"></script>
+<link rel="canonical" href="https://clickmedi.clickdew.com/">
+<meta name="description" content="병원 광고·홍보 대행 클릭메디. 홈페이지 제작, 영상 제작, 블로그 대행, SNS 대행. 우리 병원의 검색 순위를 무료로 진단해 드립니다.">
+<meta property="og:image" content="https://clickmedi.clickdew.com/assets/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://clickmedi.clickdew.com/assets/img/og.png">
+<script src="assets/config.js"></script>
 <style>
-.hv{position:relative;max-width:760px;margin:0 auto 30px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18);text-align:left}
-.hv video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
-.hv .tap{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
-.hv .pb{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(108,99,255,.92);display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 0 8px rgba(255,255,255,.22);opacity:0;transform:scale(.8);transition:.25s;pointer-events:none}
-.hv.paused .pb,.hv.flash .pb{opacity:1;transform:none}
-.hv.paused .tap::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
-.hv .snd{position:absolute;left:10px;top:10px;z-index:4;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;display:none}
-.hv.muted .snd{display:block}
-.hv .bar{position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)) left bottom/100% 6px no-repeat;z-index:6;cursor:pointer;touch-action:none}
-.hv .bar i{position:absolute;left:0;bottom:0;display:block;height:6px;width:0;background:linear-gradient(90deg,#6c63ff,#e7d3a0);pointer-events:none}
-.hv .bar i::after{content:"";position:absolute;right:-8px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(108,99,255,.55)}
-@media(max-width:600px){.hv{border-radius:12px;margin-bottom:22px}.hv .pb{width:64px;height:64px;margin:-32px 0 0 -32px}}
-</style>
-<meta property="og:image" content="https://clickmedi.clickdew.com/assets/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://clickmedi.clickdew.com/assets/img/og.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0a0f33"></head><body>
-<section class="hero"><div class="wrap">
- <div class="hv" id="hbox"><video id="hhv" playsinline autoplay muted preload="auto" poster="assets/video/poster_horizontal.jpg"><source src="assets/video/clickmedi_horizontal.mp4" type="video/mp4"></video><button type="button" class="tap" id="htap" aria-label="재생 / 일시정지"><span class="pb"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><button type="button" class="snd" id="hsnd">🔊 소리 켜기</button><div class="bar"><i id="hbar"></i></div></div>
- <span class="pill">병원 전문 · 블로그 · SNS · 영상 · 랜딩페이지</span>
- <h1>병원 마케팅,<br><em>숫자로 먼저 확인</em>하고<br>필요한 것만 고르세요</h1>
- <p>우리 병원이 지역 검색에서 어디에 있는지 무료로 진단해 드립니다. 서비스마다 가격과 하는 일을 공개해서, 직접 견적을 뽑아 보실 수 있어요.</p>
- <div class="cta"><a class="btn" href="diagnose.html" style="background:#fff;color:#0b1220;border-color:#fff">우리 병원 무료 진단 →</a><a class="btn ghost" href="price.html">가격 직접 골라 보기</a></div>
- <div class="stats" id="stats"><div><b>2,556곳</b><span>분석한 시흥·안산·인천 연수구·남동구 병원</span></div><div><b>12개</b><span>진료과 분류</span></div><div><b>936건</b><span>지도·블로그 검색 순위 수집</span></div><div><b>5개 채널</b><span>블로그·인스타·스레드·홈페이지·플레이스 점검</span></div></div>
- <div class="note-d">※ 수치는 2026년 11월 자체 수집 기준이며 외부 기관의 공식 순위가 아닙니다.</div>
-</div></section>
-<div class="band"><div class="track"><span>네이버 블로그</span><span>인스타그램</span><span>스레드</span><span>숏폼 영상</span><span>당근 비즈프로필</span><span>SNS 광고</span><span>홈페이지 제작</span><span>네이버 플레이스</span><span>네이버 블로그</span><span>인스타그램</span><span>스레드</span><span>숏폼 영상</span><span>당근 비즈프로필</span><span>SNS 광고</span><span>홈페이지 제작</span><span>네이버 플레이스</span></div></div>
-
-<section class="s" id="why"><div class="wrap">
- <div class="eyebrow">WHY NOW</div><h2 class="t">지금 하지 않으면,<br>환자의 눈에 보이지 않는 병원이 됩니다</h2>
- <p class="lead">검색은 AI 답변으로, 소개는 SNS로, 동네 정보는 당근으로 옮겨 가고 있습니다. 네 곳 모두 비어 있는 병원은 환자가 병원을 찾는 모든 길목에서 빠져 있습니다.</p>
- <div class="grid g2" id="hooks"></div>
- <p class="mu" style="font-size:.8em;margin-top:12px">※ 숫자는 출처를 함께 적었고, 출처가 없는 문구는 자체 의견입니다. 업계 보도의 수치는 해당 매체의 집계입니다.</p>
-</div></section>
-
-<section class="s" id="seo" style="color:#fff"><div class="wrap">
- <div class="eyebrow" style="color:#9fb0ff">HOW</div><h2 class="t" id="seo_h" style="color:#fff"></h2>
- <p class="lead" id="seo_b" style="color:#c9d1ee;max-width:760px"></p>
- <div class="grid g3" id="seo_p"></div>
- <p style="font-size:.8em;color:#9aa6c7;margin-top:14px" id="seo_n"></p>
-</div></section>
-
-<section class="s g"><div class="wrap">
- <div class="eyebrow">WHAT WE DO</div><h2 class="t">병원 마케팅에 필요한 일을<br>항목별로 나눠 두었습니다</h2>
- <p class="lead">모든 항목은 금액 옆에 "무엇을 해 주는지"를 적었습니다. 필요한 것만 골라 월 비용을 계산해 보세요.</p>
- <div class="grid g4" id="svc"></div>
- <p style="margin-top:22px"><a class="btn dark" href="price.html">전체 가격 보고 견적 뽑기 →</a></p>
-</div></section>
-
-<section class="s g"><div class="wrap">
- <div class="eyebrow">PROCESS</div><h2 class="t">이렇게 진행됩니다</h2>
- <div class="grid g4" style="margin-top:22px">
-  <div class="card"><div class="ic">1</div><h3>무료 진단</h3><p>진료과·지역 기준으로 지도·블로그 검색 순위와 채널 보유 현황을 먼저 봅니다.</p></div>
-  <div class="card"><div class="ic">2</div><h3>맞춤 제안·견적</h3><p>진단 결과에 맞춰 필요한 항목만 조합해 견적서를 드립니다. 샘플 원고도 먼저 보여 드려요.</p></div>
-  <div class="card"><div class="ic">3</div><h3>검수 후 발행</h3><p>의료광고 점검표로 1차 검수, 원장님이 의학 내용을 확인한 뒤에만 게시합니다.</p></div>
-  <div class="card"><div class="ic">4</div><h3>월 보고</h3><p>발행 URL, 검색어별 순위, 다음 달 주제를 한 장으로 보고합니다.</p></div>
+:root{--ink:#0b0c0e;--mu:#6b7280;--teal:#1b7f79;--teal2:#59c7bf;--tealbg:#e4f1ef;--g1:#f7f8fa;--line:#e5e7eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;line-height:1.6;overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1216px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border-radius:16px;font-weight:700;font-size:17px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-family:inherit;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}.btn.w{background:#fff;color:var(--ink);border-color:#fff}.btn.line{background:transparent;color:inherit;border-color:rgba(127,127,127,.45)}.btn.teal{background:var(--teal);border-color:var(--teal)}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.rz{opacity:0;transform:scale(.92);transition:.9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rz.in{opacity:1;transform:none}
+/* HERO */
+#hero{height:300vh;position:relative;background:#06080a;color:#fff}
+.hs{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden}
+.glow{position:absolute;inset:-20%;background:radial-gradient(600px 420px at var(--mx,70%) var(--my,30%),rgba(27,127,121,.5),transparent 70%),radial-gradient(900px 600px at 10% 100%,rgba(90,70,200,.22),transparent 70%);transition:background .2s}
+.hh{position:absolute;left:0;right:0;top:4.5vh;text-align:center;padding:0 24px;will-change:transform,opacity}
+.hh .eb{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;color:#cbd5d4;letter-spacing:.06em;margin-bottom:20px;background:rgba(255,255,255,.05)}
+.hh h1{margin:0;font-size:clamp(38px,6.2vw,92px);line-height:1.1;letter-spacing:-.055em;font-weight:800}
+.hh h1 span{display:block;overflow:hidden;padding-bottom:.08em}.hh h1 span i{display:block;font-style:normal;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hh h1 span:nth-child(2) i{animation-delay:.18s}.hh h1 em{font-style:normal;background:linear-gradient(90deg,#59c7bf,#a7f0e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{transform:none}}
+.hh p{margin:18px auto 0;max-width:620px;color:#9ca3af;font-size:clamp(15px,1.3vw,19px);line-height:1.7;opacity:0;animation:fd 1s .7s forwards}
+@keyframes fd{to{opacity:1}}
+.vf{position:absolute;overflow:hidden;background:#000;will-change:inset,border-radius;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
+.vf video{width:100%;height:100%;object-fit:cover;display:block}
+.vf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));opacity:var(--ov,0);pointer-events:none}
+.vcap{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0))*40px));pointer-events:none;padding:0 20px}
+.vcap b{display:block;font-size:clamp(28px,4.6vw,68px);letter-spacing:-.05em;line-height:1.2}.vcap span{display:block;margin-top:14px;font-size:clamp(15px,1.6vw,22px);color:#d1d5db}
+.snd{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font:700 14px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(8px)}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#9ca3af;font-size:12px;letter-spacing:.2em;z-index:2;transition:.3s}
+.scrollhint::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(#59c7bf,transparent);animation:sh 1.6s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* MARQUEE */
+.mq{background:#0b0c0e;color:#fff;overflow:hidden;padding:30px 0;border-top:1px solid rgba(255,255,255,.08)}
+.mq div{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(34px,5vw,72px);font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.mq span{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.5)}.mq b{color:#fff}.mq i{font-style:normal;color:var(--teal2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* STATS */
+.stat{background:#0b0c0e;color:#fff;padding:120px 0 140px}
+.stat .g{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat .g>div{padding:10px 30px;border-left:1px solid rgba(255,255,255,.14)}.stat .g>div:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:clamp(48px,6.4vw,96px);font-weight:800;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,#fff,#8fa3a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:14px;color:#9ca3af;font-size:18px;font-weight:600}
+.stat .nt{color:#6b7280;font-size:13px;margin-top:56px}
+/* SERVICES pinned */
+#services{height:420vh;position:relative;background:#fff}
+.sp{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center;overflow:hidden}
+.sp .wrap{width:100%;display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+.stx{position:relative;height:520px}
+.sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(40px);transition:.7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sv.on{opacity:1;transform:none;pointer-events:auto}
+.sv .no{font-size:clamp(90px,11vw,170px);font-weight:800;letter-spacing:-.07em;line-height:.9;color:transparent;-webkit-text-stroke:2px #d7dbe0}
+.sv h3{font-size:clamp(38px,4.6vw,66px);letter-spacing:-.05em;line-height:1.15;margin:16px 0 18px;font-weight:800}
+.sv p{font-size:clamp(17px,1.5vw,21px);color:var(--mu);margin:0 0 26px;max-width:480px;line-height:1.7}
+.sv .res{border-top:1px solid var(--line);padding-top:20px;max-width:480px;font-size:19px;display:flex;gap:16px;align-items:baseline}.sv .res small{color:var(--teal);font-weight:800;font-size:15px;letter-spacing:.1em}.sv .res b{font-weight:800}
+.sv .lk{display:flex;gap:12px;margin-top:26px}.sv .lk a{font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.sim{position:relative;height:min(62vh,560px);border-radius:40px;background:#0d0f12;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.25)}
+.sim figure{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.12);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.sim figure.on{opacity:1;transform:scale(1)}
+.sim img{width:100%;height:100%;object-fit:cover}
+.sim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.sdot{position:absolute;left:34px;bottom:30px;z-index:2;display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:15px}
+.sdot i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);transition:.4s}.sdot i.on{background:var(--teal2);width:70px}
+.anc{position:absolute;left:0;width:1px;height:1px}
+/* WHY */
+.why{padding:150px 0 0}
+.sr{font-size:clamp(30px,4.4vw,64px);line-height:1.32;letter-spacing:-.05em;font-weight:800;max-width:1050px;margin:0 auto;text-align:center}
+.sr span{color:#d6d9de;transition:color .25s}.sr span.lit{color:var(--ink)}.sr span.lit.t{color:var(--teal)}
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:90px;perspective:1200px}
+.why3>div{background:var(--g1);border-radius:32px;padding:42px 36px 44px;min-height:330px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .3s,background .3s;transform-style:preserve-3d}
+.why3>div:hover{background:#0b0c0e;color:#fff;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.why3 small{color:var(--teal);font-weight:800;font-size:16px;letter-spacing:.1em}.why3>div:hover small{color:var(--teal2)}
+.why3 b{display:block;font-size:34px;line-height:1.3;letter-spacing:-.045em;margin:18px 0 auto;font-weight:800}
+.why3 em{font-style:normal;margin-top:30px;font-size:16px;font-weight:700;color:#4b5563;border-top:1px solid rgba(127,127,127,.3);padding-top:16px}.why3>div:hover em{color:#9ca3af}
+/* PORTFOLIO horizontal */
+#pf{height:360vh;position:relative;margin-top:150px;background:#0b0c0e;color:#fff}
+.pfs{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.pfh{max-width:1216px;margin:0 auto;padding:0 28px 34px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.pfh small{display:block;color:var(--teal2);font-weight:800;letter-spacing:.16em;font-size:14px;margin-bottom:12px}.pfh h2{margin:0;font-size:clamp(34px,4.6vw,66px);letter-spacing:-.05em;line-height:1.15;font-weight:800}
+.pfh a{font-weight:700;border-bottom:2px solid #fff;padding-bottom:2px;white-space:nowrap}
+.trk{display:flex;gap:26px;padding:0 max(28px,calc((100vw - 1216px)/2 + 28px));width:max-content;will-change:transform}
+.pc{width:clamp(300px,34vw,520px);flex:none}
+.pc .im{aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#15171b;box-shadow:0 20px 50px rgba(0,0,0,.5);transition:.4s}.pc:hover .im{transform:translateY(-8px) scale(1.02)}
+.pc img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pc p{margin:16px 4px 0;font-size:17px;font-weight:700}.pc p span{display:block;color:#8b93a0;font-weight:500;font-size:14px;margin-top:2px}
+.pfbar{max-width:1216px;width:100%;margin:34px auto 0;padding:0 28px}.pfbar div{height:3px;background:rgba(255,255,255,.15);border-radius:2px}.pfbar i{display:block;height:3px;width:0;background:var(--teal2);border-radius:2px}
+.bt{background:#0b0c0e;color:#fff;padding:60px 0 140px;overflow:hidden}
+.bt .pfh{padding-bottom:40px}
+.bt .rowm{display:flex;gap:22px;width:max-content;animation:mq 60s linear infinite}.bt .rowm:hover{animation-play-state:paused}
+.bt .rowm a{width:260px;flex:none;border-radius:20px;overflow:hidden;background:#15171b;transition:.3s}.bt .rowm a:hover{transform:translateY(-10px)}
+.bt .rowm img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+/* HOW */
+.dark{background:#0b0c0e;color:#fff;border-radius:48px 48px 0 0;padding:120px 0 130px}
+.sh{text-align:center;margin-bottom:64px}
+.sh small{display:block;color:var(--teal);font-weight:800;letter-spacing:.16em;font-size:14px;margin-bottom:16px}.dark .sh small{color:var(--teal2)}
+.sh h2{font-size:clamp(34px,4.6vw,66px);line-height:1.2;letter-spacing:-.05em;font-weight:800;margin:0}
+.sh p{margin:18px 0 0;color:var(--mu);font-size:19px}.dark .sh p{color:#9ca3af}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.how>div{background:#15171b;border:1px solid #23262c;border-radius:30px;padding:36px;display:flex;gap:24px;transition:.3s}.how>div:hover{border-color:var(--teal2);transform:translateY(-4px)}
+.how i{flex:none;font-style:normal;font-weight:800;color:var(--teal2);font-size:38px;letter-spacing:-.04em;width:52px}
+.how h4{font-size:27px;margin:0 0 10px;letter-spacing:-.04em;font-weight:800}.how p{margin:0;color:#c3c8d1;font-size:18px;line-height:1.65}
+.note{color:#9ca3af;font-size:13px;text-align:center;margin:30px 0 0}
+/* PROCESS */
+.proc{padding:140px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:30px}
+.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:60px;height:3px;background:#e5e7eb}
+.steps u{position:absolute;left:12.5%;top:60px;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));text-decoration:none}
+.steps>div{text-align:center;position:relative}
+.steps i{display:flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;margin:0 auto;font-style:normal;font-size:46px;font-weight:800;color:#9ca3af;background:#fff;border:3px solid #e5e7eb;transition:.5s}
+.steps>div.on i{color:#fff;background:var(--teal);border-color:var(--teal);box-shadow:0 18px 44px rgba(27,127,121,.35);transform:scale(1.06)}
+.steps b{display:block;margin-top:22px;font-size:24px;font-weight:800;letter-spacing:-.03em;color:#9ca3af;transition:.4s}.steps>div.on b{color:var(--ink)}
+/* FAQ CONTACT */
+.faqs{padding:150px 0 0}.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:26px 4px}.faq summary{cursor:pointer;font-size:21px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--mu);transition:.3s}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary::-webkit-details-marker{display:none}.faq details p{color:var(--mu);font-size:18px;margin:16px 0 4px;line-height:1.75}
+.contact{background:#f1efec;border-radius:48px;padding:100px 0;margin:150px 20px 0}
+.form{max-width:820px;margin:0 auto;background:#fff;border-radius:30px;padding:40px}
+.form label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+.form input,.form select,.form textarea{width:100%;border:1px solid #d1d5db;border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;background:#fff}.form textarea{min-height:100px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chip{display:inline-block;margin:0 6px 6px 0;border:1px solid #d1d5db;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:15px;transition:.2s}.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.mf{margin-top:120px}
+.float{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--teal);color:#fff;font-weight:800;padding:16px 24px;border-radius:999px;box-shadow:0 14px 34px rgba(27,127,121,.4);font-size:16px;transition:.3s}.float:hover{transform:translateY(-3px)}
+@media(max-width:900px){
+ #hero{height:230vh}.hs{top:62px;height:calc(100vh - 62px)}.hh{top:6vh}
+ .stat .g{grid-template-columns:1fr 1fr;gap:34px 0}.stat .g>div:nth-child(3){border-left:0;padding-left:0}
+ #services{height:auto}.sp{position:static;height:auto;padding:90px 0 0;display:block}.sp .wrap{grid-template-columns:1fr;gap:0}
+ .stx{height:auto}.sv{position:static;opacity:1;transform:none;pointer-events:auto;margin-bottom:34px}.sv .no{font-size:70px}
+ .sim{display:none}.sdot{display:none}
+ .why3,.how,.row2{grid-template-columns:1fr}.sr{font-size:28px}
+ #pf{height:auto;margin-top:90px}.pfs{position:static;height:auto;padding:80px 0}.pfh{flex-direction:column;align-items:flex-start}
+ .trk{overflow-x:auto;width:auto;padding:0 20px;scroll-snap-type:x mandatory}.pc{width:78vw;scroll-snap-align:center}.pfbar{display:none}
+ .steps{grid-template-columns:1fr 1fr;gap:40px 0}.steps::before,.steps u{display:none}.steps i{width:90px;height:90px;font-size:34px}
+ .dark{border-radius:30px 30px 0 0;padding:80px 0}.contact{border-radius:30px;padding:60px 0;margin:90px 12px 0}.form{padding:24px}
+}
+</style></head><body>
+<main>
+<section id="hero"><div class="hs" id="hs">
+ <div class="glow" id="glow"></div>
+ <div class="hh" id="hh"><span class="eb">병원 광고·홍보 대행 · 클릭메디</span>
+  <h1><span><i>병원 마케팅,</i></span><span><i><em>숫자</em>로 먼저 확인하세요.</i></span></h1>
+  <p>홈페이지 제작, 영상 제작, 블로그 대행, SNS 대행.<br>우리 병원이 지역 검색 어디에 있는지 무료로 진단해 드립니다.</p>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fd 1s 1s forwards"><a class="btn w" href="diagnose.html">우리 병원 무료 진단</a><a class="btn line" href="#services">서비스 보기</a></div>
  </div>
- <p style="margin-top:18px"><a class="btn dark" href="setup.html">병원과 저희가 각각 할 일 보기 →</a></p>
+ <div class="vf" id="vf"><video id="hv" playsinline autoplay muted loop preload="auto" poster="assets/video/poster_horizontal.jpg"><source src="assets/video/clickmedi_horizontal.mp4" type="video/mp4"></video><button class="snd" id="snd" type="button">소리 켜기</button></div>
+ <div class="scrollhint" id="sch">SCROLL</div>
 </div></section>
 
-<section class="s"><div class="wrap">
- <div class="eyebrow">COMPARE</div><h2 class="t">비교 기준</h2>
- <p class="lead">견적서에서 확인할 다섯 가지</p>
- <table class="cmp"><tr><th style="width:18%">확인할 것</th><th style="width:38%">흔한 저가·순위 약속형 견적</th><th>우리가 약속하는 것</th></tr>
- <tr><td><b>계약 전 진단</b></td><td class="bad">진단 없이 같은 상품을 같은 가격에 받습니다.</td><td class="good">진료과·지역·경쟁 병원을 먼저 보고 필요한 것만 제안합니다.</td></tr>
- <tr><td><b>의료광고 검수</b></td><td class="bad">문제가 생기면 처분은 대행사가 아니라 병원이 받습니다.</td><td class="good">점검표 대조 후 원장님 확인을 거쳐 게시합니다. 후기·전후사진·효과 보장·할인 문구는 쓰지 않습니다.</td></tr>
- <tr><td><b>계정 명의</b></td><td class="bad">대행사 계정에 글이 쌓여, 해지하면 글도 순위도 사라집니다.</td><td class="good">병원 명의 계정. 해지하면 글과 계정을 모두 남깁니다.</td></tr>
- <tr><td><b>보고 방식</b></td><td class="bad">월말에 발행 건수만 알려 줍니다.</td><td class="good">발행 URL과 검색어별 순위 원자료를 월 1회 드립니다.</td></tr>
- <tr><td><b>성과를 말하는 기준</b></td><td class="bad">"무조건 첫 페이지" 같은 순위 약속. 환자 수·결제액 연동 수수료.</td><td class="good">순위는 보장하지 않습니다. 매월 약속한 편수·보고·수정 대응으로 평가받습니다.</td></tr></table>
+<div class="mq"><div><b>홈페이지 제작</b><i>●</i><span>영상 제작</span><i>●</i><b>블로그 대행</b><i>●</i><span>SNS 대행</span><i>●</i><b>홈페이지 제작</b><i>●</i><span>영상 제작</span><i>●</i><b>블로그 대행</b><i>●</i><span>SNS 대행</span><i>●</i><b>홈페이지 제작</b><i>●</i><span>영상 제작</span><i>●</i><b>블로그 대행</b><i>●</i><span>SNS 대행</span><i>●</i><b>홈페이지 제작</b><i>●</i><span>영상 제작</span><i>●</i><b>블로그 대행</b><i>●</i><span>SNS 대행</span><i>●</i></div></div>
+
+<section class="stat"><div class="wrap">
+ <div class="g"><div class="rv"><b data-n="3879" data-s="곳">0</b><span>분석한 병원·의원</span></div><div class="rv" style="--d:.1s"><b data-n="18" data-s="개">0</b><span>분석 지역</span></div><div class="rv" style="--d:.2s"><b data-n="12" data-s="개">0</b><span>진료과 분류</span></div><div class="rv" style="--d:.3s"><b data-n="5" data-s="개">0</b><span>점검 채널</span></div></div>
+ <p class="nt">※ 수치는 2026년 11~12월 자체 수집 기준이며 외부 기관의 공식 순위가 아닙니다.</p>
 </div></section>
 
-<section class="s"><div class="wrap faq">
- <div class="eyebrow">FAQ</div><h2 class="t">자주 묻는 질문</h2>
- <details><summary>검색 순위를 올려 준다고 약속하나요?</summary><p>아니요. 순위는 검색엔진이 정합니다. 순위 보장이나 환자 수 보장을 내세우는 곳은 먼저 의심해 보세요. 대신 매월 약속한 편수와 보고서를 지킵니다.</p></details>
+<section id="services"><div class="anc" style="top:0" id="svc-home"></div><div class="anc" style="top:25%" id="svc-video"></div><div class="anc" style="top:50%" id="svc-blog"></div><div class="anc" style="top:75%" id="svc-sns"></div>
+ <div class="sp"><div class="wrap">
+  <div class="stx" id="stx">
+   <div class="sv on"><div class="no">01</div><h3>홈페이지 제작</h3><p>진료과별 페이지와 모바일 속도, 검색 로봇이 읽기 쉬운 구조로 만듭니다.</p><div class="res"><small>RESULT</small><b>검색에 읽히는 병원 홈페이지</b></div><div class="lk"><a href="portfolio.html">홈페이지 샘플 10종 →</a><a href="homepage.html">자세히 보기 →</a></div></div>
+   <div class="sv"><div class="no">02</div><h3>영상 제작</h3><p>30~60초 숏폼을 기획부터 편집, 자막, 썸네일까지 만듭니다.</p><div class="res"><small>RESULT</small><b>병원 분위기가 보이는 영상</b></div></div>
+   <div class="sv"><div class="no">03</div><h3>블로그 대행</h3><p>검색어 조사부터 원고, 의료광고법 점검, 발행까지 맡깁니다.</p><div class="res"><small>RESULT</small><b>네이버 검색에서 병원 글로</b></div><div class="lk"><a href="blog-templates.html">블로그 템플릿 10종 →</a></div></div>
+   <div class="sv"><div class="no">04</div><h3>SNS 대행</h3><p>인스타그램과 스레드 게시물을 만들고 병원 계정에 등록·운영합니다.</p><div class="res"><small>RESULT</small><b>이름을 찾는 환자에게 계정이 보입니다</b></div></div>
+  </div>
+  <div class="sim" id="sim"><figure class="on"><img src="assets/img/s03.jpg" alt="홈페이지 제작"></figure><figure><img src="assets/img/s11.jpg" alt="영상 제작"></figure><figure><img src="assets/img/s09.jpg" alt="블로그 대행"></figure><figure><img src="assets/img/s01.jpg" alt="SNS 대행"></figure><div class="sdot" id="sdot"><i class="on"></i><i></i><i></i><i></i></div></div>
+ </div></div>
+</section>
+
+<section class="why" id="why"><div class="wrap">
+ <p class="sr" id="sr">지금 하지 않으면, 환자 눈에 보이지 않습니다. AI는 블로그 글을 읽고, 환자는 인스타에서 병원 이름을 찾습니다.</p>
+ <div class="why3" id="why3">
+  <div class="rv"><small>블로그</small><b>AI 답변의 재료는<br>블로그 글</b><em>글이 없으면 답변에 오를 재료가 없습니다</em></div>
+  <div class="rv" style="--d:.12s"><small>인스타</small><b>이름을 들으면<br>먼저 인스타</b><em>계정이 없으면 진료 중인지 모릅니다</em></div>
+  <div class="rv" style="--d:.24s"><small>스레드</small><b>먼저 쌓은 계정이<br>먼저 기억됩니다</b><em id="thr">병원 연결률 0%대</em></div>
+ </div>
+</div></section>
+
+<section id="pf"><div class="pfs" id="pfs">
+ <div class="pfh"><div><small>PORTFOLIO</small><h2>홈페이지 샘플 10종</h2></div><a href="portfolio.html">전체 보기 →</a></div>
+ <div class="trk" id="trk"></div>
+ <div class="pfbar"><div><i id="pfi"></i></div></div>
+</div></section>
+<section class="bt"><div class="pfh"><div><small>BLOG TEMPLATE</small><h2>블로그 템플릿 10종</h2></div><a href="blog-templates.html">전체 보기 →</a></div>
+ <div class="rowm" id="rowm"></div>
+</section>
+
+<section class="dark" id="how"><div class="wrap">
+ <div class="sh rv"><small>HOW</small><h2>병원 블로그 글,<br>이렇게 씁니다.</h2></div>
+ <div class="how" id="seo_p"></div>
+ <p class="note" id="seo_n"></p>
+</div></section>
+
+<section class="proc" id="process"><div class="wrap">
+ <div class="sh rv"><small>PROCESS</small><h2>이렇게 진행됩니다</h2></div>
+ <div class="steps" id="steps"><u id="stu"></u><div><i>1</i><b>무료 진단</b></div><div><i>2</i><b>맞춤 견적</b></div><div><i>3</i><b>검수 후 발행</b></div><div><i>4</i><b>월 보고</b></div></div>
+ <p style="text-align:center;margin-top:56px"><a class="btn line" href="setup.html">병원과 저희가 각각 할 일 보기 →</a></p>
+</div></section>
+
+<section class="faqs" id="faq"><div class="wrap">
+ <div class="sh rv"><small>FAQ</small><h2>자주 묻는 질문</h2></div>
+ <div class="faq rv">
+<details><summary>검색 순위를 올려 준다고 약속하나요?</summary><p>아니요. 순위는 검색엔진이 정합니다. 순위 보장이나 환자 수 보장을 내세우는 곳은 먼저 의심해 보세요. 대신 매월 약속한 편수와 보고서를 지킵니다.</p></details>
  <details><summary>의료법 위반이 걱정돼요.</summary><p>의료법에 따라 병원이 직접 올리는 글에는 치료 경험담, 전후 사진, 타 병원 비교, 효과 보장, 할인·이벤트 문구를 쓰지 않고, 모든 글은 점검표 대조 후 원장님이 확인하고 게시합니다. <b>단, 손님(환자)분이 직접 남기는 경험담과 사진처럼 병원 밖에서 자연스럽게 나오는 이야기는 바이럴에 충분히 활용되도록 하는 클릭메디만의 노하우가 있습니다.</b></p></details>
  <details><summary>블로그 계정은 누구 명의인가요?</summary><p>병원 명의입니다. 저희는 글 작성·발행 권한만 받고, 계약이 끝나면 계정과 원고를 모두 병원에 남깁니다.</p></details>
  <details><summary>광고비도 포함인가요?</summary><p>외부 광고 대행을 요청하시면 비용과 수수료를 따로 책정해서 대행해 드립니다. 저희는 인터넷과 AI 세상의 기본 틀을 제작·관리·운영합니다.</p></details>
  <details><summary>처음엔 어떻게 시작하나요?</summary><p>무료 진단 → 샘플 원고 확인 → 1개월 시범(위약금 없음) 순서를 권해 드립니다.</p></details>
+</div>
 </div></section>
 
-<section class="s" id="about"><div class="wrap" style="max-width:860px">
- <div class="eyebrow">ABOUT</div><h2 class="t">회사 소개</h2>
- <p style="font-size:1.08em;line-height:1.85;color:#344054" id="intro"></p>
-</div></section>
-
-<section class="s g" id="contact"><div class="wrap" style="max-width:820px">
- <div class="eyebrow">CONTACT</div><h2 class="t">무료 진단·상담 신청</h2>
- <p class="lead">내용을 남기시면 진단 결과와 함께 연락드립니다.</p>
- <div class="card">
+<section class="contact" id="contact"><div class="wrap">
+ <div class="sh rv"><small>CONTACT</small><h2>무료 진단·상담 신청</h2><p>내용을 남기시면 진단 결과와 함께 연락드립니다.</p></div>
+ <div class="form rv">
   <div class="row2"><div><label>병원명</label><input id="f_hos"></div><div><label>진료과</label><select id="f_dept"><option>치과</option><option>피부과</option><option>성형외과</option><option>한의원</option><option>정형외과</option><option>안과</option><option>산부인과</option><option>이비인후과</option><option>소아과</option><option>내과</option><option>비뇨기과</option><option>정신건강의학과</option><option>기타</option></select></div></div>
   <div class="row2"><div><label>담당자 이름·직함</label><input id="f_name"></div><div><label>연락처</label><input id="f_tel" placeholder="010-0000-0000"></div></div>
   <div class="row2"><div><label>이메일 (선택)</label><input id="f_mail"></div><div><label>병원 위치</label><input id="f_loc" placeholder="예: 시흥 배곧동"></div></div>
   <label>관심 있는 항목</label><div id="f_chips"></div>
   <label>하고 싶은 말 (선택)</label><textarea id="f_msg"></textarea>
   <label id="f_quote_l" style="display:none">내가 뽑은 견적</label><textarea id="f_quote" style="display:none;min-height:140px"></textarea>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ac" id="send">이메일로 보내기</button><button class="btn" id="cp">내용 복사 (카카오톡·문자용)</button></div>
-  <p class="mu" style="font-size:.8em;margin-top:10px">이 화면은 별도 서버 없이 동작해서, 위 버튼으로 메일 앱을 열거나 내용을 복사해 카카오톡으로 보내 주세요. 입력하신 정보는 보내기 전까지 이 기기 밖으로 나가지 않습니다.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn teal" id="send">이메일로 보내기</button><button class="btn line" id="cp" style="color:#0b0c0e">내용 복사 (카카오톡·문자용)</button></div>
+  <p style="color:#9ca3af;font-size:13px;margin:14px 0 0">이 화면은 별도 서버 없이 동작해서, 위 버튼으로 메일 앱을 열거나 내용을 복사해 카카오톡으로 보내 주세요. 입력하신 정보는 보내기 전까지 이 기기 밖으로 나가지 않습니다.</p>
  </div>
 </div></section>
-<div style="height:80px"></div>
-<div class="sticky"><div class="wrap"><div><b>무료 진단으로 우리 병원의 검색·채널 현황을 한 번에 확인하세요</b><span>병원 이름만 입력하면 지도·블로그 순위와 개선 포인트가 나옵니다.</span></div><a class="btn dark" href="diagnose.html">무료 진단 →</a></div></div>
+</main>
+<a class="float" href="diagnose.html">무료 진단 받기</a>
 <script>
-HB.chrome("pub","index.html");document.getElementById("intro").textContent=HB.INTRO;
-document.getElementById("seo_h").textContent=HB.SEO.head;document.getElementById("seo_b").textContent=HB.SEO.body;document.getElementById("seo_n").textContent=HB.SEO.note;document.getElementById("seo_p").innerHTML=HB.SEO.points.map((p,i)=>`<div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff"><div style="font-size:1.4em;font-weight:900;color:#9fb0ff">${i+1}</div><h3 style="margin:2px 0 4px">${HB.esc(p[0])}</h3><p style="color:#c9d1ee">${HB.esc(p[1])}</p></div>`).join("");
-fetch("data/hospitals.json").then(r=>r.json()).then(d=>{const H=d.hospitals;const pct=Math.round(H.filter(h=>h.ch.threads).length/H.length*100);document.getElementById("hooks").innerHTML=HB.HOOKS.map(h=>`<div class="card" style="border-left:5px solid var(--ac)"><div class="tag">${h.ch}</div><h3 style="margin:8px 0 6px;font-size:1.12em;line-height:1.4">${HB.esc(h.title)}</h3><p>${HB.esc(HB.hookText(h,pct))}</p><p style="color:#b42318;font-weight:700;margin-top:8px">${HB.esc(h.risk)}</p><div class="mu" style="font-size:.74em;margin-top:6px">출처: ${HB.esc(h.src)}</div></div>`).join("")}).catch(()=>{document.getElementById("hooks").innerHTML=HB.HOOKS.map(h=>`<div class="card"><div class="tag">${h.ch}</div><h3>${HB.esc(h.title)}</h3><p>${HB.esc(HB.hookText(h,null))}</p><p style="color:#b42318;font-weight:700">${HB.esc(h.risk)}</p></div>`).join("")});
-document.getElementById("svc").innerHTML=HB.ITEMS.filter(i=>!i.mult).map(i=>`<div class="card"><h3>${i.name}</h3><p>${i.desc}</p><div class="price">${HB.man(i.unit)} <small>/ ${i.per}</small></div></div>`).join("");
-const chips=["블로그","인스타","스레드","영상 제작","랜딩페이지","당근","SNS 광고","기획·관리"];
-const sel=new Set();
-document.getElementById("f_chips").innerHTML=chips.map(c=>`<span class="chip off" style="cursor:pointer;font-size:.9em;padding:5px 12px;text-decoration:none;border:1px solid #d0d5dd" data-c="${c}">${c}</span>`).join("");
-document.querySelectorAll("#f_chips .chip").forEach(el=>el.onclick=()=>{const c=el.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);el.classList.toggle("on");el.classList.toggle("off")});
+HB.chrome("pub","index.html",{nomotion:true});
+const $=id=>document.getElementById(id),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 내용 채우기 */
+$("seo_p").innerHTML=HB.SEO.points.map((p,i)=>`<div class="rv" style="--d:${(i%2)*.1}s"><i>${String(i+1).padStart(2,"0")}</i><div><h4>${HB.esc(p[0])}</h4><p>${HB.esc(p[1])}</p></div></div>`).join("");$("seo_n").textContent=HB.SEO.note;
+const HP=[["치과","신뢰형 네이비"],["피부과","라벤더 감성"],["성형외과","블랙·골드"],["한의원","숲색·아이보리"],["정형외과","틸 모던"],["안과","스카이 미니멀"],["산부인과","블러시 핑크"],["소아과","따뜻한 옐로"],["내과","그린 클린"],["이비인후과","모노 그레이"]];
+$("trk").innerHTML=HP.map((h,i)=>`<a class="pc" href="portfolio.html#p${i+1}"><div class="im"><img src="assets/portfolio/hp${String(i+1).padStart(2,"0")}.jpg" alt="${h[0]} 홈페이지 샘플" loading="lazy"></div><p>${String(i+1).padStart(2,"0")} ${h[0]}<span>${h[1]} · 콘셉트 샘플</span></p></a>`).join("");
+const bl=Array.from({length:10},(_,i)=>`<a href="blog-templates.html"><img src="assets/blog/bt${String(i+1).padStart(2,"0")}.jpg" alt="블로그 템플릿 ${i+1}" loading="lazy"></a>`).join("");$("rowm").innerHTML=bl+bl;
+fetch("data/hospitals.json").then(r=>r.json()).then(d=>{const H=d.hospitals;const pct=H.filter(h=>h.ch.threads).length/H.length*100;$("thr").textContent="병원 연결률 "+(pct<1?"0%대":Math.round(pct)+"%")}).catch(()=>{});
+/* 마우스 빛 */
+const hs=$("hs");hs.addEventListener("mousemove",e=>{const r=hs.getBoundingClientRect();hs.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");hs.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%")});
+/* 소리 */
+const vv=$("hv");$("snd").onclick=()=>{vv.muted=!vv.muted;vv.volume=1;if(vv.paused)vv.play().catch(()=>{});$("snd").textContent=vv.muted?"소리 켜기":"소리 끄기"};
+/* 스크롤 */
+const hero=$("hero"),vf=$("vf"),hh=$("hh"),svc=$("services"),svs=[...document.querySelectorAll(".sv")],sfig=[...document.querySelectorAll(".sim figure")],sdot=[...document.querySelectorAll("#sdot i")],pf=$("pf"),trk=$("trk"),steps=$("steps"),stepEls=[...steps.querySelectorAll(".steps>div")];
+const sr=$("sr");sr.innerHTML=sr.textContent.split(" ").map(w=>`<span${/AI|블로그|인스타|환자|보이지/.test(w)?' class="t"':''}>${w}</span>`).join(" ");const srw=[...sr.querySelectorAll("span")];
+let cur=-1,tick=false;
+function pr(el){const r=el.getBoundingClientRect();return {r,p:clamp(-r.top/(r.height-innerHeight))}}
+function frame(){tick=false;const W=innerWidth,H=innerHeight,mob=W<=900,hb=mob?62:72;
+ /* 히어로: 카드 영상이 화면 전체로 펼쳐짐 */
+ {const {p}=pr(hero),t=ease(clamp(p/0.78)),vh=H-hb;
+  const top=lerp(vh*(mob?.68:.62),0,t),side=lerp(W*(mob?.06:.17),0,t),bot=lerp(vh*.07,0,t);
+  vf.style.top=top+"px";vf.style.left=side+"px";vf.style.right=side+"px";vf.style.bottom=bot+"px";vf.style.borderRadius=lerp(34,0,t)+"px";
+  
+  hh.style.opacity=clamp(1-p*2.6);hh.style.transform=`translateY(${-p*160}px) scale(${1-p*.12})`;
+  $("sch").style.opacity=clamp(1-p*8)}
+ /* 서비스 고정 구간 */
+ if(!mob){const {p}=pr(svc),i=Math.min(3,Math.floor(clamp(p)*4));if(i!==cur){cur=i;svs.forEach((e,k)=>e.classList.toggle("on",k===i));sfig.forEach((e,k)=>e.classList.toggle("on",k===i));sdot.forEach((e,k)=>e.classList.toggle("on",k===i))}}
+ /* 글자 채우기 */
+ {const r=sr.getBoundingClientRect(),p=clamp((H*.85-r.top)/(H*.55+r.height*.4)),n=Math.round(p*srw.length);srw.forEach((s,k)=>s.classList.toggle("lit",k<n))}
+ /* 포트폴리오 가로 이동 */
+ if(!mob){const {p}=pr(pf),max=trk.scrollWidth-W;trk.style.transform=`translateX(${-max*p}px)`;$("pfi").style.width=(p*100)+"%"}
+ /* 진행 과정 */
+ {const r=steps.getBoundingClientRect(),p=clamp((H*.8-r.top)/(H*.45));if(!mob)$("stu").style.width=(p*75)+"%";stepEls.forEach((e,k)=>e.classList.toggle("on",p>=k/3-.001&&p>0))}
+}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",frame);frame();
+/* 등장 + 숫자 */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add("in");const b=e.target.querySelector("b[data-n]");if(b)count(b)}),{threshold:.2});
+document.querySelectorAll(".rv,.rz").forEach(el=>io.observe(el));
+function count(b){const n=+b.dataset.n,s=b.dataset.s||"",t0=performance.now(),d=1600;(function f(t){const k=clamp((t-t0)/d);b.textContent=Math.round(n*ease(k)).toLocaleString()+s;if(k<1)requestAnimationFrame(f)})(t0)}
+/* 3D 기울임 */
+document.querySelectorAll(".why3>div").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
+/* 서비스 점 클릭 */
+sdot.forEach((d,k)=>d.addEventListener("click",()=>{const t=svc.offsetTop+(svc.offsetHeight-innerHeight)*(k+.5)/4;scrollTo({top:t,behavior:"smooth"})}));
+/* 상담 폼 */
+const chips=["홈페이지 제작","영상 제작","블로그 대행","SNS 대행","랜딩페이지","기획·관리"];const sel=new Set();
+$("f_chips").innerHTML=chips.map(c=>`<span class="chip" data-c="${c}">${c}</span>`).join("");
+document.querySelectorAll("#f_chips .chip").forEach(el=>el.onclick=()=>{const c=el.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);el.classList.toggle("on")});
 const q=sessionStorage.getItem("hb_quote_text");if(q){f_quote.style.display=f_quote_l.style.display="block";f_quote.value=q}
 function body(){const v=id=>document.getElementById(id).value.trim();return `[상담 신청]\n병원명: ${v("f_hos")}\n진료과: ${v("f_dept")}\n위치: ${v("f_loc")}\n담당자: ${v("f_name")}\n연락처: ${v("f_tel")}\n이메일: ${v("f_mail")}\n관심 항목: ${[...sel].join(", ")||"-"}\n문의: ${v("f_msg")||"-"}${f_quote.value?"\n\n"+f_quote.value:""}`}
-document.getElementById("cp").onclick=()=>HB.copy(body(),"복사했어요. 카카오톡이나 문자로 붙여넣어 보내 주세요");
-document.getElementById("send").onclick=()=>{const c=HB.getCompany();const to=/@/.test(c.email)?c.email:"";const list=JSON.parse(localStorage.getItem("hb_inquiries")||"[]");list.push({at:new Date().toISOString(),text:body()});localStorage.setItem("hb_inquiries",JSON.stringify(list));location.href=`mailto:${to}?subject=${encodeURIComponent("[상담 신청] "+(document.getElementById("f_hos").value||"병원"))}&body=${encodeURIComponent(body())}`};
-</script><script>
-(function(){const v=document.getElementById("hhv"),b=document.getElementById("hbox");if(!v)return;
-function sync(){b.classList.toggle("paused",v.paused);b.classList.toggle("muted",v.muted)}
-document.getElementById("htap").onclick=function(){if(v.paused)v.play().catch(function(){});else v.pause();b.classList.add("flash");setTimeout(function(){b.classList.remove("flash")},500)};
-document.getElementById("hsnd").onclick=function(e){e.stopPropagation();v.muted=false;v.volume=1;if(v.paused)v.play().catch(function(){});sync()};
-["play","pause","volumechange","loadeddata"].forEach(function(ev){v.addEventListener(ev,sync)});
-(function(){var bar=document.querySelector(".hv .bar"),drag=false;function seek(e){var r=bar.getBoundingClientRect(),x=Math.min(Math.max((e.clientX-r.left)/r.width,0),1);if(v.duration){v.currentTime=x*v.duration;document.getElementById("hbar").style.width=(x*100)+"%"}}
-bar.addEventListener("pointerdown",function(e){e.stopPropagation();drag=true;try{bar.setPointerCapture(e.pointerId)}catch(_){}seek(e)});bar.addEventListener("pointermove",function(e){if(drag)seek(e)});bar.addEventListener("pointerup",function(){drag=false});bar.addEventListener("pointercancel",function(){drag=false});bar.addEventListener("click",function(e){e.stopPropagation()})})();
-v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("hbar").style.width=(v.currentTime/v.duration*100)+"%"});
-v.muted=false;var p=v.play();function fb(){v.muted=true;v.play().catch(function(){});sync()}
-if(p&&p.catch)p.catch(fb);else fb();
-setTimeout(function(){if(v.paused){v.muted=true;v.play().catch(function(){})}sync()},900);sync();})();
+$("cp").onclick=()=>HB.copy(body(),"복사했어요. 카카오톡이나 문자로 붙여넣어 보내 주세요");
+$("send").onclick=()=>{const c=HB.getCompany();const to=/@/.test(c.email)?c.email:"";const list=JSON.parse(localStorage.getItem("hb_inquiries")||"[]");list.push({at:new Date().toISOString(),text:body()});localStorage.setItem("hb_inquiries",JSON.stringify(list));location.href=`mailto:${to}?subject=${encodeURIComponent("[상담 신청] "+(document.getElementById("f_hos").value||"병원"))}&body=${encodeURIComponent(body())}`};
 </script>
 </body></html>

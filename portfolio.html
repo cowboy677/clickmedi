@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홈페이지 샘플 10종 | 클릭메디</title>
+<meta name="description" content="진료과별 병원 홈페이지 첫 화면 콘셉트 샘플 10종. 클릭메디">
+<script src="assets/config.js"></script>
+<style>
+body{margin:0;background:#fff;color:#0b0c0e;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;line-height:1.6}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1216px;margin:0 auto;padding:0 28px}
+.ph{background:#06080a;color:#fff;padding:110px 0 100px;position:relative;overflow:hidden;text-align:center}
+.ph::before{content:"";position:absolute;inset:-30%;background:radial-gradient(600px 400px at 70% 20%,rgba(27,127,121,.5),transparent 70%),radial-gradient(700px 500px at 10% 100%,rgba(90,70,200,.22),transparent 70%)}
+.ph>*{position:relative}
+.ph small{display:block;color:#59c7bf;font-weight:800;letter-spacing:.16em;font-size:14px;margin-bottom:18px}
+.ph h1{font-size:clamp(38px,6vw,84px);line-height:1.12;letter-spacing:-.055em;margin:0;font-weight:800}
+.ph p{max-width:640px;margin:26px auto 0;color:#9ca3af;font-size:19px;line-height:1.75}
+.fl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}.fl span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;color:#cbd5d4}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:56px 28px;padding:90px 0 120px}
+.it{scroll-margin-top:100px;opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.it.in{opacity:1;transform:none}
+.it .im{aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:#eee;box-shadow:0 18px 50px rgba(0,0,0,.14);cursor:zoom-in;position:relative;transition:.5s cubic-bezier(.2,.7,.2,1)}
+.it .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.it:hover .im{transform:translateY(-8px);box-shadow:0 34px 80px rgba(0,0,0,.22)}.it:hover .im img{transform:scale(1.045)}
+.it .im::after{content:"크게 보기";position:absolute;right:18px;bottom:18px;background:rgba(11,12,14,.78);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:9px 16px;opacity:0;transform:translateY(8px);transition:.3s}.it:hover .im::after{opacity:1;transform:none}
+.it .tt{display:flex;align-items:baseline;gap:14px;margin:20px 6px 0}.it .tt i{font-style:normal;font-weight:800;color:#1b7f79;font-size:20px}.it .tt b{font-size:26px;letter-spacing:-.04em}.it .tt span{margin-left:auto;color:#6b7280;font-size:15px;font-weight:600}
+.it p{margin:6px 6px 0;color:#6b7280;font-size:16.5px}
+.nt{background:#f7f8fa;border-radius:28px;padding:34px 38px;color:#4b5563;font-size:16px;line-height:1.8;margin-bottom:110px}.nt b{color:#0b0c0e}
+.cta{text-align:center;padding:0 0 130px}.cta h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;margin:0 0 28px;font-weight:800;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:16px;font-weight:700;font-size:17px;background:#0b0c0e;color:#fff;margin:0 5px;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}.btn.l{background:#fff;color:#0b0c0e;border:1px solid #d1d5db}
+.lb{position:fixed;inset:0;background:rgba(5,6,8,.92);z-index:400;display:none;align-items:center;justify-content:center;padding:40px}.lb.on{display:flex}.lb img{max-width:min(1500px,94vw);max-height:84vh;border-radius:18px;box-shadow:0 30px 100px #000}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:30px;width:56px;height:56px;border-radius:50%;cursor:pointer}.lb .x{right:28px;top:28px}.lb .pv{left:28px;top:50%}.lb .nx{right:28px;top:50%}.lb .cp{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#d1d5db;font-weight:600}
+@media(max-width:800px){.gr{grid-template-columns:1fr;gap:44px}.nt{padding:24px}.lb{padding:10px}.lb .pv,.lb .nx{top:auto;bottom:70px}}
+</style></head><body>
+<main>
+<section class="ph"><small>PORTFOLIO</small><h1>홈페이지 샘플 10종</h1><p>진료과별 첫 화면 콘셉트입니다. 병원마다 색, 문장, 사진, 구성을 새로 정합니다.</p>
+ <div class="fl"><span>치과</span><span>피부과</span><span>성형외과</span><span>한의원</span><span>정형외과</span><span>안과</span><span>산부인과</span><span>소아과</span><span>내과</span><span>이비인후과</span></div></section>
+<section class="wrap"><div class="gr" id="gr"></div>
+ <div class="nt"><b>안내</b><br>위 화면은 클릭메디가 만든 콘셉트 시안이며 실제 병원 사례가 아닙니다. 병원 이름과 문구는 예시입니다. 실제 제작 때는 병원의 사진과 진료 정보를 넣고, 모든 문구를 의료광고 점검표로 확인한 뒤 원장님이 확인하신 후에 공개합니다.</div>
+ <div class="cta"><h2>우리 병원은 어떤 모습일까요?</h2><a class="btn" href="index.html#contact">상담 신청</a><a class="btn l" href="blog-templates.html">블로그 템플릿 보기</a></div>
+</section></main>
+<div class="lb" id="lb"><button class="x" aria-label="닫기">×</button><button class="pv" aria-label="이전">‹</button><img id="lbi" alt=""><button class="nx" aria-label="다음">›</button><div class="cp" id="lbc"></div></div>
+<script>
+HB.chrome("pub","portfolio.html",{nomotion:true});
+const HP=[["치과","신뢰형 네이비","상태 설명을 앞세운 치과 첫 화면"],["피부과","라벤더 감성","큰 영문 타이틀과 아치 이미지"],["성형외과","블랙·골드","어두운 바탕에 금색 선으로 정리"],["한의원","숲색·아이보리","세리프 글꼴과 따뜻한 색"],["정형외과","틸 모던","진료 항목을 아래 탭으로"],["안과","스카이 미니멀","눈을 모티브로 한 큰 도형"],["산부인과","블러시 핑크","둥근 도형과 편안한 분위기"],["소아과","따뜻한 옐로","아이 눈높이의 큰 글자와 카드"],["내과","그린 클린","증상 검색창 중심 구성"],["이비인후과","모노 그레이","큰 글자 중심의 에디토리얼"]];
+const g=document.getElementById("gr");g.innerHTML=HP.map((h,i)=>`<div class="it" id="p${i+1}" data-i="${i}"><div class="im"><img src="assets/portfolio/hp${String(i+1).padStart(2,"0")}.jpg" alt="${h[0]} 홈페이지 첫 화면 샘플" loading="lazy"></div><div class="tt"><i>${String(i+1).padStart(2,"0")}</i><b>${h[0]}</b><span>${h[1]}</span></div><p>${h[2]} · 콘셉트 샘플</p></div>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});g.querySelectorAll(".it").forEach((e,k)=>{e.style.transitionDelay=(k%2)*.1+"s";io.observe(e)});
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi");let ci=0;
+function open_(i){ci=(i+HP.length)%HP.length;lbi.src=`assets/portfolio/hp${String(ci+1).padStart(2,"0")}.jpg`;document.getElementById("lbc").textContent=`${ci+1} / ${HP.length}  ${HP[ci][0]} · ${HP[ci][1]} (콘셉트 샘플)`;lb.classList.add("on")}
+g.querySelectorAll(".it .im").forEach(el=>el.onclick=()=>open_(+el.parentNode.dataset.i));
+lb.querySelector(".x").onclick=()=>lb.classList.remove("on");lb.querySelector(".pv").onclick=()=>open_(ci-1);lb.querySelector(".nx").onclick=()=>open_(ci+1);
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("on")});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")open_(ci-1);if(e.key==="ArrowRight")open_(ci+1)});
+</script></body></html>
