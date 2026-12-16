@@ -35,7 +35,7 @@ const TIERS=[
 const HOOKS=[
  {k:"blog",ch:"블로그",title:"검색이 AI 답변으로 바뀌는 시대, 답의 재료는 블로그 글입니다",body:"네이버는 2026년 6월 AI탭을 선보였고, 답변은 카페·블로그·지식iN에 쌓인 글을 재료로 만들어집니다. 업계 보도에 따르면 네이버 검색에서 AI 브리핑이 뜨는 비율도 2025년 12월 20%대에서 2026년 7월 27%로 늘었습니다.",risk:"글을 쌓지 않은 병원은 환자의 질문에 AI가 답할 때 이름이 오를 재료조차 없습니다.",src:"네이버 AI탭 서비스브리프(2026.11.09), 업계 칼럼 RM360(2026.10.03)"},
  {k:"insta",ch:"인스타",title:"병원 이름을 들은 환자는 먼저 인스타를 열어 봅니다",body:"소개를 받든 광고를 보든, 사진과 짧은 영상으로 정보를 보는 시대입니다. 최근 소식과 원내 분위기를 직접 확인하고 나서 예약을 결정하는 환자가 적지 않습니다.",risk:"계정이 없거나 마지막 게시가 오래된 병원은 '지금도 진료하는 곳일까?'라는 의문을 남깁니다.",src:"자체 의견 (통계 아님)"},
- {k:"threads",ch:"스레드",title:"아직 아무도 차지하지 않은 자리, 먼저 쌓은 계정이 먼저 기억됩니다",body:"인스타 계정만 있으면 바로 시작되는 Meta의 텍스트 SNS입니다. 자체 수집 기준으로 시흥·안산·인천 연수구·남동구 병원 중 스레드를 연결한 곳은 {thr}%뿐입니다.",risk:"경쟁 병원이 모두 들어온 뒤에 시작하면, 그때는 따라가는 입장이 됩니다.",src:"자체 수집 (네이버 지도·홈페이지 링크 기준, 2026.11)"},
+ {k:"threads",ch:"스레드",title:"아직 아무도 차지하지 않은 자리, 먼저 쌓은 계정이 먼저 기억됩니다",body:"인스타 계정만 있으면 바로 시작되는 Meta의 텍스트 SNS입니다. 자체 수집 기준으로 분석한 병원 중 스레드를 연결한 곳은 {thr}%뿐입니다.",risk:"경쟁 병원이 모두 들어온 뒤에 시작하면, 그때는 따라가는 입장이 됩니다.",src:"자체 수집 (네이버 지도·홈페이지 링크 기준, 2026.11)"},
  {k:"daangn",ch:"당근",title:"병원 가까이 사는 이웃은 이미 당근에 모여 있습니다",body:"당근 가입자는 4,300만 명, 월간 이용자는 2,000만 명이 넘습니다. 이웃이 '근처 병원'을 찾는 순간 보이는 병원이 동네 환자의 첫 접점이 됩니다.",risk:"비즈프로필이 없는 병원은 우리 동네에서 이름 없이 지나쳐집니다.",src:"당근 비즈니스(business.daangn.com), 2026년 1월 기준"}
 ];
 
@@ -170,17 +170,90 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function bizValid(n){n=String(n||"").replace(/\D/g,"");if(n.length!==10)return false;const w=[1,3,7,1,3,7,1,3,5];let s=0;for(let i=0;i<9;i++)s+=+n[i]*w[i];s+=Math.floor(+n[8]*5/10);return (10-s%10)%10===+n[9]}
 function fmtBiz(n){n=String(n||"").replace(/\D/g,"");return n.length===10?n.slice(0,3)+"-"+n.slice(3,5)+"-"+n.slice(5):n}
 function today(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-/* 공통 머리말/꼬리말 */
-function chrome(mode,active){
- const pub=[["index.html","서비스",[["index.html#why","왜 지금인가"],["index.html#svc","하는 일"],["index.html#about","회사 소개"]]],["homepage.html","홈페이지 제작",[["homepage.html#make","제작"],["homepage.html#care","유지보수"],["homepage.html#faq","FAQ"]]],["intro.html","랜딩페이지"],["price.html","가격·견적"],["setup.html","세팅 안내"],["diagnose.html","무료 진단"],["index.html#contact","상담 신청"]];
+/* 공통 머리말/꼬리말 (공개 화면은 마우스를 올리면 아래로 펼쳐지는 큰 메뉴) */
+const MEGA_CSS=`
+.mh{position:sticky;top:0;z-index:300;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em}
+.mh *{box-sizing:border-box}
+.mh-bar{background:rgba(9,10,12,.86);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:2}
+.mh-in{max-width:1280px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;gap:34px}
+.mh-logo img{height:30px;display:block}
+.mh-nav{display:flex;gap:4px;flex:1}
+.mh-nav>a,.mh-nav>button{font:inherit;font-size:16px;font-weight:700;color:#d7dae0;background:none;border:0;padding:10px 16px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;text-decoration:none}
+.mh-nav>button::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:.25s;opacity:.7}
+.mh-nav>a:hover,.mh-nav>button:hover,.mh-nav>.open,.mh-nav>.on{color:#fff;background:rgba(255,255,255,.1)}
+.mh-nav>.open::after{transform:rotate(-135deg) translateY(-2px)}
+.mh-r{display:flex;gap:10px;align-items:center}
+.mh-r a{font-size:15px;font-weight:700;text-decoration:none;color:#d7dae0;padding:10px 14px}
+.mh-r a.cta{background:#fff;color:#0b0c0e;border-radius:12px;padding:11px 20px;transition:.2s}.mh-r a.cta:hover{background:#59c7bf}
+.mh-panel{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
+.mh.open .mh-panel{grid-template-rows:1fr;pointer-events:auto}
+.mh-clip{overflow:hidden;min-height:0}
+.mh-sheet{background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 40px 80px rgba(0,0,0,.28);opacity:0;transform:translateY(-14px);transition:.4s .05s}
+.mh.open .mh-sheet{opacity:1;transform:none}
+.mh-wrap{max-width:1280px;margin:0 auto;padding:40px 28px 44px;display:none;grid-template-columns:1fr 340px;gap:40px}
+.mh-wrap.on{display:grid;animation:mhIn .4s}
+@keyframes mhIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mh-h small{display:block;color:#1b7f79;font-weight:800;letter-spacing:.16em;font-size:12px}
+.mh-h b{display:block;font-size:30px;letter-spacing:-.04em;margin-top:6px;color:#0b0c0e;line-height:1.25}
+.mh-g{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 28px;margin-top:26px}
+.mh-g a{display:flex;gap:16px;padding:16px 14px;border-radius:18px;text-decoration:none;color:#0b0c0e;transition:.2s}
+.mh-g a:hover{background:#f3f5f7;transform:translateX(4px)}
+.mh-g i{flex:none;width:46px;height:46px;border-radius:14px;background:#e4f1ef;color:#1b7f79;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px}
+.mh-g b{display:block;font-size:19px;letter-spacing:-.03em}.mh-g span{display:block;font-size:14.5px;color:#6b7280;margin-top:3px;line-height:1.5}
+.mh-side{background:linear-gradient(160deg,#eef3f2,#dfe8f2);border-radius:26px;padding:30px;display:flex;flex-direction:column}
+.mh-side em{font-style:normal;font-size:46px;font-weight:800;letter-spacing:-.05em;color:#0b0c0e;line-height:1}
+.mh-side p{margin:14px 0 24px;color:#4b5563;font-size:15.5px;line-height:1.65}
+.mh-side a{margin-top:auto;display:flex;justify-content:center;align-items:center;height:52px;border-radius:14px;background:#0b0c0e;color:#fff;font-weight:700;text-decoration:none}
+.mh-bg{position:fixed;inset:0;top:72px;background:rgba(5,6,8,.5);opacity:0;pointer-events:none;transition:.35s;z-index:0}
+.mh.open .mh-bg{opacity:1}
+.mh-hbg{display:none;margin-left:auto;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+.mh-hbg i,.mh-hbg i::before,.mh-hbg i::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:.3s}
+.mh-hbg i{top:21px}.mh-hbg i::before{left:0;right:0;top:-7px}.mh-hbg i::after{left:0;right:0;top:7px}
+.mm{display:none}
+@media(max-width:960px){
+ .mh-nav,.mh-r,.mh-panel,.mh-bg{display:none}
+ .mh-in{height:62px;padding:0 18px}.mh-hbg{display:block}
+ .mm{position:fixed;left:0;right:0;top:62px;bottom:0;background:#0b0c0e;color:#fff;padding:8px 22px 40px;overflow:auto;z-index:299;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s;display:block}
+ .mh.mo .mm{opacity:1;transform:none;pointer-events:auto}
+ .mm h5{margin:26px 0 6px;font-size:13px;color:#59c7bf;letter-spacing:.14em}
+ .mm a{display:block;padding:14px 2px;font-size:20px;font-weight:700;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.09)}
+}
+.mf{background:#0b0c0e;color:#9ca3af;padding:70px 0 120px;font-size:14px;line-height:1.85;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif}
+.mf .in{max-width:1280px;margin:0 auto;padding:0 28px}
+.mf img{height:28px;display:block;margin-bottom:18px}
+.mf a{color:#e5e7eb;font-weight:600;margin-right:20px;text-decoration:none}.mf a:hover{color:#59c7bf}
+`;
+const MEGA=[
+ {k:"svc",t:"서비스",eye:"SERVICES",h:"병원 마케팅 4가지를 한 팀이 맡습니다",items:[["01","홈페이지 제작","진료과별 페이지·모바일·검색 구조","index.html#svc-home"],["02","영상 제작","기획부터 편집·자막·썸네일까지","index.html#svc-video"],["03","블로그 대행","검색어 조사·원고·점검·발행","index.html#svc-blog"],["04","SNS 대행","인스타그램·스레드 제작과 운영","index.html#svc-sns"]],side:["3,879곳","지역 병원·의원의 검색 노출과 채널 현황을 분석했습니다.","우리 병원 무료 진단 →","diagnose.html"]},
+ {k:"pf",t:"포트폴리오",eye:"PORTFOLIO",h:"만들 수 있는 모습을 먼저 보여 드립니다",items:[["10","홈페이지 샘플 10종","진료과별 첫 화면 콘셉트","portfolio.html"],["10","블로그 템플릿 10종","병원 블로그 글 레이아웃 예시","blog-templates.html"]],side:["샘플 보기","샘플은 콘셉트 시안이며 실제 병원 사례가 아닙니다.","홈페이지 샘플 보기 →","portfolio.html"]},
+ {k:"why",t:"왜 클릭메디",eye:"WHY CLICKMEDI",h:"숫자로 먼저 확인하고 시작합니다",items:[["↗","왜 지금인가","AI·블로그·인스타 시대의 병원 노출","index.html#why"],["✎","병원 블로그 글 쓰는 법","검색어부터 발행 뒤 확인까지 6단계","index.html#how"],["◎","진행 과정","진단 → 견적 → 검수 후 발행 → 월 보고","index.html#process"],["?","세팅 안내","병원과 저희가 각각 할 일","setup.html"]],side:["무료 진단","병원 이름만 입력하면 지도·블로그 순위와 개선 포인트를 확인합니다.","무료 진단 시작 →","diagnose.html"]}
+];
+function mega(base,active){
+ if(!document.getElementById("mega-css"))document.head.insertAdjacentHTML("beforeend",`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="mega-css">${MEGA_CSS}</style>`);
+ const L=h=>base+h;
+ const panels=MEGA.map(m=>`<div class="mh-wrap" data-m="${m.k}"><div><div class="mh-h"><small>${m.eye}</small><b>${esc(m.h)}</b></div><div class="mh-g">${m.items.map(i=>`<a href="${L(i[3])}"><i>${i[0]}</i><div><b>${esc(i[1])}</b><span>${esc(i[2])}</span></div></a>`).join("")}</div></div><div class="mh-side"><em>${esc(m.side[0])}</em><p>${esc(m.side[1])}</p><a href="${L(m.side[3])}">${esc(m.side[2])}</a></div></div>`).join("");
+ const mm=MEGA.map(m=>`<h5>${m.eye}</h5>${m.items.map(i=>`<a href="${L(i[3])}">${esc(i[1])}</a>`).join("")}`).join("")+`<h5>MORE</h5><a href="${L("price.html")}">가격·견적</a><a href="${L("diagnose.html")}">무료 진단</a><a href="${L("index.html#contact")}">상담 신청</a>`;
+ document.body.insertAdjacentHTML("afterbegin",`<header class="mh" id="mh"><div class="mh-bar"><div class="mh-in"><a class="mh-logo" href="${L("index.html")}"><img src="${L("assets/img/logo-lockup-dark.svg")}" alt="클릭메디"></a><nav class="mh-nav">${MEGA.map(m=>`<button type="button" data-m="${m.k}">${m.t}</button>`).join("")}<a href="${L("price.html")}" class="${active==="price.html"?"on":""}">가격·견적</a><a href="${L("setup.html")}" class="${active==="setup.html"?"on":""}">세팅 안내</a></nav><div class="mh-r"><a href="${L("diagnose.html")}">무료 진단</a><a class="cta" href="${L("index.html#contact")}">상담 신청</a></div><button class="mh-hbg" aria-label="메뉴"><i></i></button></div></div><div class="mh-panel"><div class="mh-clip"><div class="mh-sheet">${panels}</div></div></div><div class="mh-bg"></div><div class="mm">${mm}</div></header>`);
+ const H=document.getElementById("mh"),btns=[...H.querySelectorAll(".mh-nav>button")],ws=[...H.querySelectorAll(".mh-wrap")];let t;
+ const show=k=>{clearTimeout(t);btns.forEach(b=>b.classList.toggle("open",b.dataset.m===k));ws.forEach(w=>w.classList.toggle("on",w.dataset.m===k));H.classList.add("open")};
+ const hide=()=>{t=setTimeout(()=>{H.classList.remove("open");btns.forEach(b=>b.classList.remove("open"))},180)};
+ btns.forEach(b=>{b.addEventListener("mouseenter",()=>show(b.dataset.m));b.addEventListener("click",()=>H.classList.contains("open")&&b.classList.contains("open")?hide():show(b.dataset.m))});
+ H.querySelectorAll(".mh-nav>a").forEach(a=>a.addEventListener("mouseenter",hide));
+ H.addEventListener("mouseleave",hide);H.querySelector(".mh-panel").addEventListener("mouseenter",()=>clearTimeout(t));
+ H.querySelector(".mh-bg").addEventListener("click",hide);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+ H.querySelector(".mh-hbg").onclick=()=>H.classList.toggle("mo");
+ H.querySelectorAll(".mm a").forEach(a=>a.addEventListener("click",()=>H.classList.remove("mo")));
+}
+function chrome(mode,active,opt){
  const base=location.pathname.includes("/internal/")?"../":"";
  if(!document.querySelector('link[rel="icon"]'))document.head.insertAdjacentHTML("beforeend",`<link rel="icon" type="image/png" sizes="32x32" href="${base}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="${base}assets/img/favicon-48.png"><link rel="apple-touch-icon" href="${base}assets/img/apple-touch-icon.png">`);
- let nav="";
- if(mode==="pub"){document.body.classList.add("pub");nav=pub.map(([h,l,sub])=>sub?`<div class="dd1"><a href="${base+h}" class="${active===h?"on":""}">${l}</a><div class="sub">${sub.map(([x,y])=>`<a href="${base+x}">${y}</a>`).join("")}</div></div>`:`<a href="${base+h}" class="${active===h?"on":""}">${l}</a>`).join("")+`<a class="btn dark sm" href="${base}diagnose.html">무료 진단</a>`}
- if(mode==="int")nav=`<a href="admin.html" class="${active==="admin"?"on":""}">관리자</a><a href="field.html" class="${active==="field"?"on":""}">현장 (견적·계약)</a><a href="../index.html">고객용 화면 ↗</a>`;
- document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><div class="wrap"><a class="logo" href="${mode==="int"?"admin.html":base+"index.html"}"><img src="${base}assets/img/logo-lockup-${mode==="int"?"light":"dark"}.svg" alt="${esc(getCompany().name==="[회사명]"?"병원 마케팅 대행":getCompany().name)}" height="34" style="display:block;height:34px;width:auto"><small>${mode==="int"?"내부용":"병원 전문"}</small></a><nav class="nav">${nav}</nav>${mode==="pub"?`<button class="hbg" aria-label="메뉴"><i></i></button>`:""}</div></header>`);
- if(mode==="pub"){const sc=document.createElement("script");sc.src=base+"assets/motion.js";document.body.appendChild(sc)}
- if(mode==="pub")document.body.insertAdjacentHTML("beforeend",`<footer class="ft"><div class="wrap"><img src="${base}assets/img/logo-lockup-dark.svg" alt="클릭메디" height="30" style="display:block;height:30px;width:auto;margin-bottom:12px"><div style="margin-bottom:10px"><a href="${base}index.html">서비스</a><a href="${base}homepage.html">홈페이지 제작</a><a href="${base}intro.html">랜딩페이지</a><a href="${base}price.html">가격·견적</a><a href="${base}setup.html">세팅 안내</a><a href="${base}diagnose.html">무료 진단</a></div>${(()=>{const c=getCompany();return [c.name,c.operator?"운영 "+c.operator:"",c.ceo?"대표 "+c.ceo:"",c.bizno?"사업자등록번호 "+c.bizno:"",c.email].filter(x=>x&&!/^\[|\[.*\]/.test(x)).map(esc).join(" · ")})()}<br>본 사이트의 순위·점수는 네이버 공개 검색 결과를 자체 수집한 참고 자료이며 외부 기관의 공식 평가가 아닙니다. 의료광고 관련 최종 책임은 광고주(병원)에게 있어, 모든 콘텐츠는 원장님 확인 후 게시합니다.</div></footer>`);
+ if(mode==="pub"){document.body.classList.add("pub");mega(base,active);
+  document.body.insertAdjacentHTML("beforeend",`<footer class="mf"><div class="in"><img src="${base}assets/img/logo-lockup-dark.svg" alt="클릭메디"><div style="margin-bottom:12px"><a href="${base}index.html">서비스</a><a href="${base}homepage.html">홈페이지 제작</a><a href="${base}portfolio.html">홈페이지 샘플</a><a href="${base}blog-templates.html">블로그 템플릿</a><a href="${base}price.html">가격·견적</a><a href="${base}setup.html">세팅 안내</a><a href="${base}diagnose.html">무료 진단</a></div>${(()=>{const c=getCompany();return [c.name,c.operator?"운영 "+c.operator:"",c.ceo?"대표 "+c.ceo:"",c.bizno?"사업자등록번호 "+c.bizno:"",c.email].filter(x=>x&&!/^\[|\[.*\]/.test(x)).map(esc).join(" · ")})()}<br>본 사이트의 순위·점수는 네이버 공개 검색 결과를 자체 수집한 참고 자료이며 외부 기관의 공식 평가가 아닙니다. 의료광고 관련 최종 책임은 광고주(병원)에게 있어, 모든 콘텐츠는 원장님 확인 후 게시합니다.</div></footer>`);
+  if(!(opt&&opt.nomotion)){const sc=document.createElement("script");sc.src=base+"assets/motion.js";document.body.appendChild(sc)}
+  return}
+ const nav=`<a href="admin.html" class="${active==="admin"?"on":""}">관리자</a><a href="field.html" class="${active==="field"?"on":""}">현장 (견적·계약)</a><a href="../index.html">고객용 화면 ↗</a>`;
+ document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><div class="wrap"><a class="logo" href="admin.html"><img src="${base}assets/img/logo-lockup-light.svg" alt="${esc(getCompany().name==="[회사명]"?"병원 마케팅 대행":getCompany().name)}" height="34" style="display:block;height:34px;width:auto"><small>내부용</small></a><nav class="nav">${nav}</nav></div></header>`);
 }
 return {INTRO,ROLES,SEO,HOOKS,hookText,SETUP,getCompany,setCompany,DEFAULT_COMPANY,DRAFT,CATS,ITEMS,TIERS,TERMS,byK,won,man,lineAmt,tierMatch,tierToQ,calc,toast,copy,esc,bizValid,fmtBiz,today,chrome};
 })();
