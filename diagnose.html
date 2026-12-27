@@ -10,6 +10,6 @@
 <script>
 HB.chrome("pub","diagnose.html");let D;const $=id=>document.getElementById(id);
 DIAG.load("").then(d=>{D=d;const p=new URLSearchParams(location.search).get("id");if(p){const h=D.hospitals.find(x=>x.id===p);if(h)show(h)}});
-function show(h){$("dd").style.display="none";$("q").value=h.name;$("out").innerHTML=DIAG.render(h,D,{blur:true});$("cta").style.display="block";sessionStorage.setItem("hb_quote_text",`[무료 진단 결과] ${h.name} (${h.city} ${h.dong} ${h.dept}) 노출점수 ${h.score.total}/100`)}
+function show(h){$("dd").style.display="none";$("q").value=h.name;$("out").innerHTML=DIAG.render(h,D,{blur:true});$("cta").style.display="block";sessionStorage.setItem("hb_quote_text",`[무료 진단 결과] ${h.name} (${h.city} ${h.dong} ${h.dept}) 네이버 노출점수 ${h.score.total}/100`)}
 $("q").oninput=e=>{if(!D)return;const r=DIAG.find(D.hospitals,e.target.value);const dd=$("dd");if(!r.length){dd.style.display="none";return}dd.style.display="block";dd.innerHTML=r.map(h=>`<div data-id="${h.id}"><b>${HB.esc(h.name)}</b> <small>${h.city} ${HB.esc(h.dong)} · ${h.dept}</small></div>`).join("");dd.querySelectorAll("div").forEach(el=>el.onclick=()=>show(D.hospitals.find(x=>x.id===el.dataset.id)))};
 </script></body></html>
