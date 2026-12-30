@@ -28,7 +28,7 @@ const ITEMS=[
 const TIERS=[
  {id:"light",name:"라이트",price:740000,tag:"블로그를 꾸준히 시작하고 싶은 병원",sel:{blog:8,insta:4,threads:8,plan:1},once:{}},
  {id:"std",name:"스탠다드",price:1490000,tag:"블로그·SNS·영상을 함께 쓰는 병원",sel:{blog:12,insta:8,threads:12,video:2,videoreg:3,plan:1,daangn:1},once:{daangnset:1}},
- {id:"pre",name:"프리미엄",price:2390000,tag:"홈페이지부터 광고까지 한 번에",sel:{blog:16,insta:12,threads:16,video:4,videoreg:4,plan:1,daangn:1,ads:1},once:{daangnset:1,adsset:1,placefix:1},onceFree:["placefix"]},
+ {id:"pre",name:"프리미엄",price:2390000,tag:"홈페이지부터 광고까지 한 번에",sel:{blog:16,insta:12,threads:16,video:4,videoreg:4,plan:1,daangn:1,ads:1},once:{daangnset:1,adsset:1,kakaoset:1,placefix:1},onceFree:["placefix"]},
 ];
 
 /* 왜 해야 하는가: 시대 상황 후킹 문구. 숫자는 출처가 있는 것만 쓰고, 출처 없는 항목은 의견임을 표시한다. {thr}은 지역 스레드 연결률로 바뀐다. */
