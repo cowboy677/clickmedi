@@ -454,13 +454,13 @@ window.__SRC=(function(){try{var r=new URLSearchParams(location.search).get("ref
  function subj(){return "[무료 진단 신청] "+$("f_h").value.trim()}
  function gmailUrl(){return "https://mail.google.com/mail/?view=cm&fs=1&to="+MAIL+"&su="+encodeURIComponent(subj())+"&body="+encodeURIComponent(body())}
  function showRes(){const t=body();$("f_ta").value=t;$("f_res").style.display="block";$("f_res").scrollIntoView({block:"center",behavior:"smooth"})}
+ function hbPost(n,o,sig){var p=new URLSearchParams();p.set('form-name',n);Object.keys(o).forEach(function(k){if(k==='_subject')p.set('subject',o[k]);else if(k.charAt(0)!=='_')p.set(k,o[k])});return fetch('https://web.clickdew.com/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString(),signal:sig}).then(function(){return {success:true}})}
  let sending=false;
  $("f_send").onclick=()=>{if(sending||!ok())return;sending=true;const b=$("f_send");b.textContent="접수 중...";b.disabled=true;
   const v=id=>$(id).value.trim();
   const payload={"병원명":v("f_h"),"진료과":v("f_d"),"병원 위치":v("f_l"),"연락처":v("f_t"),"이메일":v("f_m")||"(없음)","선택한 견적":$("f_q").value||"(없음)","유입 경로":window.__SRC||"직접","접수 페이지":location.href,"_subject":"[클릭메디 무료 진단 신청] "+v("f_h"),"_template":"table","_captcha":"false","_honey":""};
   const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
-  fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctl.signal})
-  .then(r=>r.json()).then(d=>{clearTimeout(to);if(d&&(d.success===true||d.success==="true")){b.textContent="접수 완료 ✓";$("f_rt").textContent="접수가 완료됐습니다. 확인 후 연락드리겠습니다.";$("f_ta").value=body();$("f_res").style.display="block";$("f_res").querySelector(".rb").style.display="none";$("f_res").querySelector("small").style.display="none";toast("접수가 완료됐습니다. 확인 후 연락드리겠습니다.");setTimeout(()=>{b.textContent="신청 접수하기";b.disabled=false;sending=false},4000)}else throw new Error("fail")})
+  hbPost("clickmedi-apply",payload,ctl.signal).then(d=>{clearTimeout(to);if(d&&(d.success===true||d.success==="true")){b.textContent="접수 완료 ✓";$("f_rt").textContent="접수가 완료됐습니다. 확인 후 연락드리겠습니다.";$("f_ta").value=body();$("f_res").style.display="block";$("f_res").querySelector(".rb").style.display="none";$("f_res").querySelector("small").style.display="none";toast("접수가 완료됐습니다. 확인 후 연락드리겠습니다.");setTimeout(()=>{b.textContent="신청 접수하기";b.disabled=false;sending=false},4000)}else throw new Error("fail")})
   .catch(()=>{clearTimeout(to);b.textContent="신청 접수하기";b.disabled=false;sending=false;copySync(body());showRes();$("f_rt").textContent="접수가 잘 안 됐어요. 아래 방법으로 보내 주세요";$("f_res").querySelector(".rb").style.display="flex";$("f_res").querySelector("small").style.display="block";toast("접수가 잘 안 됐어요. 아래 버튼으로 Gmail이나 카카오톡으로 보내 주세요.")})};
  $("f_copy").onclick=()=>{if(!ok())return;const c=copySync(body());showRes();window.open(KAKAO,"_blank");toast(c?"내용을 복사했어요. 카카오톡 채팅창에 붙여넣어 보내 주세요.":"아래 상자의 내용을 직접 복사해 주세요.")};
  $("r_gm").onclick=()=>{window.open(gmailUrl(),"_blank")};
