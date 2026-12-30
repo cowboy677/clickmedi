@@ -139,14 +139,17 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
  .steps{grid-template-columns:1fr 1fr;gap:40px 0}.steps::before,.steps u{display:none}.steps i{width:90px;height:90px;font-size:34px}
  .dark{border-radius:30px 30px 0 0;padding:80px 0}.contact{border-radius:30px;padding:60px 0;margin:90px 12px 0}.form{padding:24px}
 }
-</style></head><body>
+</style><script>/* 유입 경로 기록: ?ref= 값 또는 들어온 사이트 이름 (상담 신청에 함께 보냄) */
+window.__SRC=(function(){try{var r=new URLSearchParams(location.search).get("ref");if(r)sessionStorage.setItem("hb_src",r);else if(/[?&]from=/.test(location.search))sessionStorage.setItem("hb_src",new URLSearchParams(location.search).get("from"));var v=sessionStorage.getItem("hb_src");if(!v&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname){v=h;sessionStorage.setItem("hb_src",v)}}return v||"직접"}catch(e){return"직접"}})();</script>
+</head><body>
 <main>
 <section id="hero"><div class="hs" id="hs">
  <div class="glow" id="glow"></div>
  <div class="hh" id="hh"><span class="eb">병원 광고·홍보 대행 · 클릭메디</span>
   <h1><span><i>병원 마케팅,</i></span><span><i><em>숫자</em>로 먼저 확인하세요.</i></span></h1>
   <p>홈페이지 제작, 영상 제작, 블로그 대행, SNS 대행.<br>우리 병원이 지역 검색 어디에 있는지 무료로 진단해 드립니다.</p>
-  <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fd 1s 1s forwards"><a class="btn w" href="diagnose.html">우리 병원 무료 진단</a><a class="btn line" href="#services">서비스 보기</a></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fd 1s 1s forwards"><a class="btn w" href="diagnose.html">우리 병원 무료 진단하기</a><a class="btn line" href="#services">서비스 보기</a></div>
+  <p style="margin:14px auto 0;max-width:460px;font-size:13px;color:#98a2b3;opacity:0;animation:fd 1s 1.3s forwards">병원 이름만 고르면 네이버·구글·AI 검색 인지도와 홍보 채널 현황을 점수로 보여 드립니다.</p>
  </div>
  <div class="vf" id="vf"><video id="hv" playsinline autoplay muted loop preload="auto" poster="assets/video/poster_horizontal.jpg"><source src="assets/video/clickmedi_horizontal.mp4" type="video/mp4"></video><button class="snd" id="snd" type="button">소리 켜기</button></div>
  <div class="scrollhint" id="sch">SCROLL</div>
@@ -277,7 +280,7 @@ const chips=["홈페이지 제작","영상 제작","블로그 대행","SNS 대�
 $("f_chips").innerHTML=chips.map(c=>`<span class="chip" data-c="${c}">${c}</span>`).join("");
 document.querySelectorAll("#f_chips .chip").forEach(el=>el.onclick=()=>{const c=el.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);el.classList.toggle("on")});
 const q=sessionStorage.getItem("hb_quote_text");if(q){f_quote.style.display=f_quote_l.style.display="block";f_quote.value=q}
-function body(){const v=id=>document.getElementById(id).value.trim();return `[상담 신청]\n병원명: ${v("f_hos")}\n진료과: ${v("f_dept")}\n위치: ${v("f_loc")}\n담당자: ${v("f_name")}\n연락처: ${v("f_tel")}\n이메일: ${v("f_mail")}\n관심 항목: ${[...sel].join(", ")||"-"}\n문의: ${v("f_msg")||"-"}${f_quote.value?"\n\n"+f_quote.value:""}`}
+function body(){const v=id=>document.getElementById(id).value.trim();return `[상담 신청]\n유입 경로: ${window.__SRC||"직접"}\n병원명: ${v("f_hos")}\n진료과: ${v("f_dept")}\n위치: ${v("f_loc")}\n담당자: ${v("f_name")}\n연락처: ${v("f_tel")}\n이메일: ${v("f_mail")}\n관심 항목: ${[...sel].join(", ")||"-"}\n문의: ${v("f_msg")||"-"}${f_quote.value?"\n\n"+f_quote.value:""}`}
 $("cp").onclick=()=>HB.copy(body(),"복사했어요. 카카오톡이나 문자로 붙여넣어 보내 주세요");
 $("send").onclick=()=>{const c=HB.getCompany();const to=/@/.test(c.email)?c.email:"";const list=JSON.parse(localStorage.getItem("hb_inquiries")||"[]");list.push({at:new Date().toISOString(),text:body()});localStorage.setItem("hb_inquiries",JSON.stringify(list));location.href=`mailto:${to}?subject=${encodeURIComponent("[상담 신청] "+(document.getElementById("f_hos").value||"병원"))}&body=${encodeURIComponent(body())}`};
 </script>
