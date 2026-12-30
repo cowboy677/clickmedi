@@ -1,6 +1,6 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <title>병원 홍보 대행 가격·견적 | 클릭메디</title>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=1230b"><script src="assets/config.js?v=1230b"></script>
 <style>
 .ph{background:var(--bg);padding:54px 0 30px;border-bottom:1px solid var(--line)}.ph h1{font-size:2.4em;line-height:1.3;margin:6px 0 10px;letter-spacing:-.03em}.ph h1 em{font-style:normal;color:var(--ac)}
 .draft{background:#fff4d6;color:#7a5a00;text-align:center;padding:6px;font-size:.85em}
@@ -72,8 +72,8 @@ function text(){const c=window._c;return `[병원 마케팅 대행 견적]\n${wi
 function renderCmp(){$("cmp").innerHTML=`<tr><th>항목</th>${HB.TIERS.map(t=>`<th>${t.name}</th>`).join("")}</tr>`+HB.ITEMS.map(i=>`<tr><td>${i.name}</td>${HB.TIERS.map(t=>{const q=t.sel[i.k]||t.once[i.k]||0;return `<td>${q?(i.toggle?(t.onceFree&&t.onceFree.includes(i.k)?"포함(무료)":"포함"):q+i.per):(["hptpl","landing","homepage","hpcare1","hpcare2","hpcare"].includes(i.k)?`<b>별도 ${HB.man(i.unit)}${i.per==="월"?"/월":""}</b>`:"-")}</td>`}).join("")}</tr>`).join("")+`<tr><th>월 비용</th>${HB.TIERS.map(t=>`<th>${HB.man(t.price)}</th>`).join("")}</tr>`}
 function render(){renderTiers();renderItems();side()}
 $("cp").onclick=()=>HB.copy(text(),"견적서를 복사했어요");
-$("go").onclick=()=>{sessionStorage.setItem("hb_quote_text",text());location.href="index.html#contact"};
+$("go").onclick=()=>{sessionStorage.setItem("hb_quote_text",text());location.href=sessionStorage.getItem("hb_from_intro")?"intro.html#apply":"/#contact"};
 renderCmp();pick("std");
-(async()=>{const hid=new URLSearchParams(location.search).get("h");if(!hid)return;try{const D=await (await fetch("data/hospitals.json")).json();const h=D.hospitals.find(x=>x.id===hid);if(!h)return;const peers=D.hospitals.filter(x=>x.dept===h.dept&&x.city===h.city);const rank=peers.filter(x=>x.score.total>h.score.total).length+1;
- window._hosp=h;const b=$("hban");b.style.display="block";b.innerHTML=`<div class="card" style="margin-top:22px;border-left:5px solid var(--ac)"><div class="tag">${HB.esc(h.city)} ${HB.esc(h.dong)} · ${HB.esc(h.dept)}</div><h3 style="margin:6px 0 2px;font-size:1.3em">${HB.esc(h.name)} 원장님을 위한 견적</h3><p style="margin:0">우리 병원 노출점수 <b>${h.score.total}점</b> (${HB.esc(h.city)} ${HB.esc(h.dept)} ${peers.length}곳 중 ${rank}위). 아래에서 필요한 것만 골라 월 비용을 바로 확인하세요. <a href="diagnose.html?id=${h.id}" style="color:var(--ac);font-weight:700">진단 자세히 보기 →</a></p></div>`}catch(e){}})();
+(async()=>{const hid=new URLSearchParams(location.search).get("h");if(!hid)return;try{const D=await (await fetch("data/hospitals.json")).json();const h=D.hospitals.find(x=>x.id===hid);if(!h)return;
+ window._hosp=h;const b=$("hban");b.style.display="block";b.innerHTML=`<div class="card" style="margin-top:22px;border-left:5px solid var(--ac)"><div class="tag">${HB.esc(h.city)} ${HB.esc(h.dong)} · ${HB.esc(h.dept)}</div><h3 style="margin:6px 0 2px;font-size:1.3em">${HB.esc(h.name)} 원장님을 위한 견적</h3><p style="margin:0">아래에서 필요한 것만 골라 월 비용을 바로 확인하세요. <a href="diagnose.html?id=${encodeURIComponent(h.id)}" style="color:var(--ac);font-weight:700">종합 인지도 진단 보기 →</a></p></div>`}catch(e){}})();
 </script></body></html>
