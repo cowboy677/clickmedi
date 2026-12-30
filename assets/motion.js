@@ -5,7 +5,7 @@
  /* 진행 막대 + 플로팅 버튼 */
  var prog=document.createElement("div");prog.className="prog";B.appendChild(prog);
  var fab=document.createElement("div");fab.className="fab";
- fab.innerHTML='<a href="index.html#contact"><b>✎</b>상담<br>신청</a><a href="diagnose.html"><b>◎</b>무료<br>진단</a><button type="button" id="fabtop"><b>↑</b>TOP</button>';
+ fab.innerHTML='<a href="/#contact"><b>✎</b>상담<br>신청</a><a href="diagnose.html"><b>◎</b>무료<br>진단</a><button type="button" id="fabtop"><b>↑</b>TOP</button>';
  B.appendChild(fab);
  fab.querySelector("#fabtop").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
  /* 헤더 */

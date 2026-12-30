@@ -286,3 +286,5 @@ body.pub .dgrid figure{width:35%}
 body.pub .dgrid .d1{margin-right:-2%}
 body.pub .dgrid .d3{margin-left:-2%}
 body.pub .dgrid .d3 figcaption{justify-content:flex-end}
+
+@supports (overflow:clip){html{overflow-x:hidden}body{overflow-x:clip}}
